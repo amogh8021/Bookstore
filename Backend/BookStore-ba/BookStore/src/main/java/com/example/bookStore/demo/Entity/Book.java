@@ -32,4 +32,5 @@ public class Book {
     @Column(nullable = false)
     private boolean featured = false;
     private String imageUrl;
+
 }

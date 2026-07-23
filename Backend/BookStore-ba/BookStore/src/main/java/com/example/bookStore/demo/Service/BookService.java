@@ -10,6 +10,8 @@ import com.example.bookStore.demo.Repository.CartItemRepository;
 import com.example.bookStore.demo.Repository.UserRepository;
 
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import org.apache.logging.slf4j.SLF4JLogger;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
@@ -17,11 +19,14 @@ import org.springframework.data.domain.Sort;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.web.multipart.MultipartFile;
 import org.springframework.web.server.ResponseStatusException;
 
 import java.time.LocalDate;
 import java.util.List;
 
+
+@Slf4j
 @Service
 @RequiredArgsConstructor
 public class BookService {
@@ -30,12 +35,18 @@ public class BookService {
     private final UserRepository userRepository;
     private final CartItemRepository cartItemRepository;
     private final BookMapper bookMapper;
+    private final FileStorageService fileStorageService;
+
 
     // Create book (admin only)
-    public String createBookRequest(CreateBookRequest request) {
+    public String createBookRequest(CreateBookRequest request,MultipartFile file) {
         if (bookRepository.findByTitleAndAuthor(request.getTitle(), request.getAuthor()).isPresent()) {
             throw new ResponseStatusException(HttpStatus.CONFLICT, "This book is already available");
         }
+
+        String imageUrl = fileStorageService.uploadFile(file);
+        log.info(imageUrl);
+
 
         Book book = Book.builder()
                 .genre(request.getGenre())
@@ -45,11 +56,17 @@ public class BookService {
                 .description(request.getDescription())
                 .publishedDate(request.getPublishedDate())
                 .quantity(request.getQuantity())
-                .imageUrl(request.getImageUrl())
+                .imageUrl(imageUrl)
                 .featured(false)
                 .build();
 
-        bookRepository.save(book);
+        try{
+            bookRepository.save(book);
+        } catch (Exception e) {
+            fileStorageService.deleteFile(imageUrl);
+            throw new RuntimeException(e);
+        }
+
         return "Your book is successfully added";
     }
 
@@ -90,7 +107,13 @@ public class BookService {
         Book book = bookRepository.findById(id)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Unable to find the book with this ID"));
 
-        bookRepository.deleteById(id);
+        try{
+            bookRepository.deleteById(id);
+            fileStorageService.deleteFile(book.getImageUrl());
+        } catch (Exception e) {
+
+            log.error("unable to delete the book");
+        }
     }
 
 

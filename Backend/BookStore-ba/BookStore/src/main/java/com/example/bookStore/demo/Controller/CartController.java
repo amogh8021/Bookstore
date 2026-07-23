@@ -7,6 +7,7 @@ import com.example.bookStore.demo.Repository.UserRepository;
 import com.example.bookStore.demo.Service.CartService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
+import org.springframework.http.converter.json.GsonBuilderUtils;
 import org.springframework.web.bind.annotation.*;
 
 import java.security.Principal;
@@ -18,8 +19,6 @@ public class CartController {
 
     private final CartService cartService;
     private final UserRepository userRepository;
-
-
 
     // ✅ Add item to cart
     @PostMapping("/add")
@@ -54,7 +53,6 @@ public class CartController {
 
         return ResponseEntity.ok(cartService.updateQuantity(user.getId(), bookId, quantity));
     }
-
     // ✅ Get cart
     @GetMapping
     public ResponseEntity<CartResponse> getCart(Principal principal) {
