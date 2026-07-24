@@ -51,6 +51,7 @@ public class SecurityConfig {
                                 "/api/auth/login",
                                 "/api/auth/logout",
                                 "/api/auth/logout",
+                                "api/files/**",
                                 "/book",
                                 "/book/list",
                                 "/book/search",

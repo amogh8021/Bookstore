@@ -11,7 +11,7 @@ const ShopPage = () => {
   const [searchParams] = useSearchParams();
 
   const [genre, setGenres] = useState([]);
-  const [authorsList, setAuthorsList] = useState([]); // Dynamic authors
+  const [authorsList, setAuthorsList] = useState([]); 
   const [books, setBooks] = useState([]);
   const [selectedBook, setSelectedBook] = useState(null);
   const [loading, setLoading] = useState(false);

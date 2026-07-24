@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import AdminNavBar from "./AdminNavbar";
+import AdminNavBar from "../Components/AdminNavbar";
 import axios from "axios";
 
 const Categories = () => {

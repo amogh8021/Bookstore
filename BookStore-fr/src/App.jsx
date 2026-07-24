@@ -15,7 +15,7 @@ import Wishlist from './Pages/Wishlist';
 import WishlistCard from './Components/WishlistCard';
 import ShopPage from './Pages/ShopPage';
 import Admin from './Pages/Admin';
-import AdminNavBar from './Pages/AdminNavbar';
+
 import TotalOrders from './Pages/TotalOrders';
 import NewOrders from './Pages/NewOrders';
 import PendingOrders from './Pages/PendingOrders';
@@ -31,16 +31,19 @@ import ProfilePage from './Pages/ProfilePage';
 import AboutPage from './Pages/AboutPage';
 import OrderPlacedPage from './Pages/OrderPlacedPage';
 import Offers from './Components/Offers';
-import AdminOffers from './Pages/AdminOffers';
+import AdminOffers from './Components/AdminOffers';
 import MyOrders from './Pages/MyOrders';
 import FAQ from './Pages/FAQ';
 import PrivacyPolicy from './Pages/PrivacyPolicy';
 import TermsConditions from './Pages/TermsConditions';
 import ShippingReturns from './Pages/ShippingReturns';
+import AdminNavBar from './Components/AdminNavbar';
+import { getBooks } from './Services/bookService';
+
 
 
 function App() {
-  const [count, setCount] = useState(0)
+  
 
   return (
     <>
@@ -72,7 +75,7 @@ function App() {
             <Route path='/shop' element={<ShopPage />} />
             <Route path='/admin' element={<Admin />} />
             <Route path='/nav' element={<AdminNavBar />} />
-            <Route path="/admin/orders/total" element={<TotalOrders />} />
+            <Route path="/a// 📌 ADD TO CART HANDLERdmin/orders/total" element={<TotalOrders />} />
             <Route path="/admin/orders/new" element={<NewOrders />} />
             <Route path="/admin/orders/pending" element={<PendingOrders />} />
             <Route path="/admin/orders/cancelled" element={<CancelledOrders />} />

@@ -1,15 +1,5 @@
 import React from "react";
 import { IoIosArrowRoundForward } from "react-icons/io";
-import AuthorSection from "./AuthorSection";
-import Recommendation from "./Recommendation";
-import CaategorySection from "./CaategorySection";
-import FeaturedBooks from "./FeaturedBooks";
-import BestSellers from "./BestSellers";
-import Offers from "./Offers";
-import Services from "./Services";
-import Testimonials from "./Testimonials";
-import Newsletter from "./NewsLetter";
-import Footer from "./Footer";
 
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Autoplay, Pagination, Navigation, EffectCoverflow } from "swiper/modules";
@@ -48,7 +38,7 @@ const HeroSection = () => {
           </button>
         </div>
 
-        {/* Swiper Hero Banner */}
+        
         <div className="swiper w-full mt-8 md:mt-0">
           <Swiper
             modules={[Autoplay, Pagination, Navigation, EffectCoverflow]}
@@ -90,7 +80,7 @@ const HeroSection = () => {
         </div>
       </div>
 
-      {/* Mobile Content */}
+      
       <div className="content px-8 pb-8 md:hidden text-center">
         <h2 className="font-medium text-lg leading-relaxed tracking-wide text-secondary mt-4">
           Discover a world where every page brings a new adventure.
@@ -105,16 +95,7 @@ const HeroSection = () => {
         </button>
       </div>
 
-      <AuthorSection />
-      <Recommendation />
-      <CaategorySection />
-      <FeaturedBooks />
-      <BestSellers />
-      <Offers />
-      <Services />
-      <Testimonials />
-      <Newsletter />
-      <Footer />
+     
     </>
   );
 };
