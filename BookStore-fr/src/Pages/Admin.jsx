@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import AdminNavBar from "./AdminNavbar";
+import AdminNavBar from "../Components/AdminNavbar";
 import AdDashCard from "../Components/AdDashCard";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
@@ -24,9 +24,10 @@ const Admin = () => {
     pendingOrders: 0,
     completedOrders: 0,
     cancelledOrders: 0,
-    monthlySales: {}, // { "JAN": 1200, "FEB": 3000 }
+    monthlySales: {},
   });
 
+  const [file, setFile] = useState(null);
   const [loading, setLoading] = useState(true);
 
   // ================= MODAL =================
@@ -45,24 +46,62 @@ const Admin = () => {
     setBook({ ...book, [e.target.name]: e.target.value });
   };
 
+  const handleFileChange = (e) => {
+    if (e.target.files && e.target.files[0]) {
+      setFile(e.target.files[0]);
+    }
+  };
+
   const handleAddBook = async () => {
-    // Basic validation
     if (!book.title || !book.author || !book.price) {
       return toast.warning("Please fill required fields");
     }
 
+    if (!file) {
+      return toast.warning("Please upload a file");
+    }
+
+    // 1. Prepare Multipart Form Data
+    const formData = new FormData();
+
+    // 2. Append JSON payload as 'bookdata' matching Spring Boot's @RequestPart("bookdata")
+    formData.append(
+      "bookdata",
+      new Blob([JSON.stringify(book)], { type: "application/json" })
+    );
+
+    // 3. Append Multipart File matching Spring Boot's @RequestPart("file")
+    formData.append("file", file);
+
     try {
       await axios.post(
         "http://localhost:8080/book/create-book",
-        book,
-        { headers: { Authorization: `Bearer ${token}` } }
+        formData,
+        {
+          headers: {
+            Authorization: `Bearer ${token}`,
+            // Don't manually set Content-Type header here; axios sets the multipart boundary automatically
+          },
+        }
       );
       toast.success("Book added successfully");
       setModal(false);
-      // Optional: Refresh stats or books count if needed
+
+      // Reset state
+      setBook({
+        title: "",
+        author: "",
+        genre: "",
+        price: "",
+        quantity: "",
+        imageUrl: "",
+        description: ""
+      });
+      setFile(null);
+
     } catch (err) {
-      console.error(err);
-      toast.error("Failed to add book");
+      console.error("Error adding book:", err);
+      toast.error(err.response?.data?.message || "Failed to add book");
     }
   };
 
@@ -230,7 +269,7 @@ const Admin = () => {
                       <td className="px-6 py-4 whitespace-nowrap text-sm font-bold text-gray-900">₹{order.totalPayable}</td>
                       <td className="px-6 py-4 whitespace-nowrap">
                         <span className={`px-2 inline-flex text-xs leading-5 font-semibold rounded-full 
-                                            ${order.status === 'COMPLETED' ? 'bg-green-100 text-green-800' :
+                          ${order.status === 'COMPLETED' ? 'bg-green-100 text-green-800' :
                             order.status === 'PENDING' ? 'bg-yellow-100 text-yellow-800' :
                               order.status === 'CANCELLED' ? 'bg-red-100 text-red-800' : 'bg-gray-100 text-gray-800'}`}>
                           {order.status}
@@ -248,7 +287,6 @@ const Admin = () => {
           </div>
         </div>
 
-        {/* ================= QUICK LINKS GRID ================= */}
         <h3 className="text-xl font-bold text-gray-800 mb-4 font-serif">Quick Actions</h3>
         <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4">
           <QuickActionCard title="All Orders" count={stats.totalOrders} onClick={() => navigate("/admin/orders/total")} color="bg-blue-50 text-blue-600" />
@@ -260,7 +298,6 @@ const Admin = () => {
         </div>
       </div>
 
-      {/* ================= FLOATING ADD BUTTON ================= */}
       <button
         onClick={() => setModal(true)}
         className="fixed bottom-8 right-8 bg-blue-600 text-white p-4 rounded-full shadow-lg hover:bg-blue-700 hover:scale-105 transition-all z-50 flex items-center justify-center"
@@ -268,24 +305,38 @@ const Admin = () => {
         <FaCirclePlus size={28} />
       </button>
 
-      {/* ================= MODAL ================= */}
       {modal && (
         <div className="fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center z-50">
           <div className="bg-white w-[90%] md:w-[500px] rounded-2xl p-8 shadow-2xl animate-scaleIn">
             <h2 className="text-2xl font-bold mb-6 text-gray-800 font-serif">Add New Book</h2>
 
             <div className="space-y-4">
-              <input name="title" placeholder="Book Title" onChange={handleChange} className="input" />
-              <input name="author" placeholder="Author Name" onChange={handleChange} className="input" />
-              <div className="grid grid-cols-2 gap-4">
-                <input name="genre" placeholder="Genre" onChange={handleChange} className="input" />
-                <input name="price" placeholder="Price (₹)" type="number" onChange={handleChange} className="input" />
+              <input name="title" value={book.title} placeholder="Book Title" onChange={handleChange} className="input" />
+              <input name="author" value={book.author} placeholder="Author Name" onChange={handleChange} className="input" />
+              <div className="grid grid-cols-3 gap-4">
+                <input name="genre" value={book.genre} placeholder="Genre" onChange={handleChange} className="input" />
+                <input name="price" value={book.price} placeholder="Price (₹)" type="number" onChange={handleChange} className="input" />
+                <input name="quantity" value={book.quantity} placeholder="Quantity" type="number" onChange={handleChange} className="input" />
               </div>
-              <div className="grid grid-cols-2 gap-4">
-                <input name="quantity" placeholder="Quantity" type="number" onChange={handleChange} className="input" />
-                <input name="imageUrl" placeholder="Image URL" onChange={handleChange} className="input" />
+
+              <textarea name="description" value={book.description} placeholder="Book Description" onChange={handleChange} className="input h-24 pt-2" />
+
+              <div className="flex flex-col gap-1.5 w-full max-w-xs">
+                <label className="text-sm font-medium text-gray-700">Upload File</label>
+                <input 
+                  type="file" 
+                  name="file"
+                  onChange={handleFileChange}
+                  className="block w-full text-sm text-gray-500
+                    file:mr-4 file:py-2 file:px-4
+                    file:rounded-md file:border-0
+                    file:text-sm file:font-semibold
+                    file:bg-indigo-50 file:text-indigo-700
+                    hover:file:bg-indigo-100
+                    file:cursor-pointer cursor-pointer
+                    focus:outline-none"
+                />
               </div>
-              <textarea name="description" placeholder="Book Description" onChange={handleChange} className="input h-24 pt-2" />
             </div>
 
             <div className="flex justify-end gap-3 mt-8">

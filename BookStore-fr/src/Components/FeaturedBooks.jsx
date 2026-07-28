@@ -19,7 +19,7 @@ const FeaturedBooks = () => {
       .catch(() => toast.error("Unable to retrieve featured books"));
   }, []);
 
-  // ❤️ Wishlist
+  
   const handleWishlist = async (book) => {
     try {
       await addToWishlist(book.id);
@@ -29,7 +29,7 @@ const FeaturedBooks = () => {
     }
   };
 
-  // 🛒 Cart
+  
   const handleAddToCart = async (book) => {
     try {
       await addToCart(book.id, 1);
@@ -60,7 +60,7 @@ const FeaturedBooks = () => {
           <SwiperSlide key={book.id}>
             <div className="relative bg-white border border-gray-100 rounded-xl shadow-sm p-4 m-5 flex flex-col items-center h-[380px] hover:-translate-y-2 hover:shadow-xl transition-all duration-300">
 
-              {/* ❤️ Wishlist */}
+            
               <button
                 onClick={() => handleWishlist(book)}
                 className="absolute top-3 right-3 bg-white p-2 rounded-full shadow hover:bg-red-50 hover:text-red-500 transition text-gray-400"

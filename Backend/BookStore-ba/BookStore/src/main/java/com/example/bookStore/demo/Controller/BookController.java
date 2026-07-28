@@ -5,15 +5,18 @@ import com.example.bookStore.demo.Dtos.CreateBookRequest;
 import com.example.bookStore.demo.Dtos.UpdateRequestBook;
 import com.example.bookStore.demo.Dtos.BookResponseDto;
 import com.example.bookStore.demo.Service.BookService;
+import jakarta.servlet.annotation.MultipartConfig;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.apache.coyote.Response;
 import org.springframework.context.annotation.Role;
 import org.springframework.data.domain.Page;
 import org.springframework.format.annotation.DateTimeFormat;
+import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
 
 import java.security.Principal;
 import java.time.LocalDate;
@@ -29,12 +32,13 @@ public class BookController {
 
     private final BookService bookService;
 
-    @PostMapping("/create-book")
+    @PostMapping(value = "/create-book",consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     @PreAuthorize("hasRole('ADMIN')")
 
-    public ResponseEntity<String> createBook(@Valid @RequestBody CreateBookRequest request){
+    public ResponseEntity<String> createBook(@Valid  @RequestPart("bookdata") CreateBookRequest request,
+                                             @RequestPart("file")MultipartFile file){
 
-        bookService.createBookRequest(request);
+        bookService.createBookRequest(request,file);
         return ResponseEntity.ok("book is successfully added");
 
     }
