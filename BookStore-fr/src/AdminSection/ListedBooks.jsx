@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import AdminNavBar from "../Components/AdminNavbar";
+import AdminNavBar from "../AdminSection/AdminNavbar";
 import { toast } from "react-toastify";
 import { FaTrash, FaStar } from "react-icons/fa";
 import { searchBooks, deleteBook, setFeatured } from "../Services/bookService";

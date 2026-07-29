@@ -6,7 +6,7 @@ import Recommendation from "./Recommendation";
 import CaategorySection from "./CaategorySection";
 import FeaturedBooks from "./FeaturedBooks";
 import BestSellers from "./BestSellers";
-import Offers from "./Offers";
+import Offers from "../Pages/Offers";
 import Services from "./Services";
 import Testimonials from "./Testimonials";
 import Newsletter from "./NewsLetter";

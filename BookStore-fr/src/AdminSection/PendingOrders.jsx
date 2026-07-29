@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import axios from "axios";
-import AdminNavbar from "../Components/AdminNavbar";
+import AdminNavbar from "./AdminNavbar";
 
 const PendingOrders = () => {
   const [orders, setOrders] = useState([]);

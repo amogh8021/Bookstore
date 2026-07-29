@@ -2,10 +2,11 @@ import React, { useEffect, useState } from "react";
 import { AiOutlineClose, AiOutlineFilter, AiOutlineArrowUp } from "react-icons/ai";
 import NavBar from "../Components/NavBar";
 import { toast } from "react-toastify";
-import { useSearchParams } from "react-router-dom";
+import { data, useSearchParams } from "react-router-dom";
 import { getGenres, searchBooks, getBestSellers, getAuthors } from "../Services/bookService";
 import { addToCart } from "../Services/cartService";
 import BookSkeleton from "../Components/BookSkeleton";
+import { getImageUrl } from "../Services/utils";
 
 const ShopPage = () => {
   const [searchParams] = useSearchParams();
@@ -48,7 +49,7 @@ const ShopPage = () => {
     fetchData();
   }, []);
 
-  // Handle Scroll to Top visibility
+ 
   useEffect(() => {
     const handleScroll = () => {
       if (window.scrollY > 300) {
@@ -75,7 +76,13 @@ const ShopPage = () => {
 
         if (isBestSeller) {
           res = await getBestSellers(size);
-          setBooks(res.data);
+         
+          if(res.data != null){
+             setBooks(res.data);
+          }
+
+          console.log(setBooks);
+
           setTotalPages(1);
         } else {
           const params = { page, size, sortBy, direction };
@@ -86,7 +93,15 @@ const ShopPage = () => {
           if (maxPrice) params.maxPrice = maxPrice;
 
           res = await searchBooks(params);
-          setBooks(res.data.content);
+          
+          const rawBooks = res.data.content;
+       
+         const formattedBooks = rawBooks.map((books)=>({
+          ...books,
+          imageUrl:getImageUrl(books.imageUrl)
+         }))
+         console.log("formatted book" ,formattedBooks);
+          setBooks(formattedBooks);;
           setTotalPages(res.data.totalPages);
         }
       } catch (err) {
@@ -97,7 +112,7 @@ const ShopPage = () => {
     };
     const timer = setTimeout(() => {
       fetchBooks();
-    }, 500); // 500ms debounce/delay for smoother UX
+    }, 500); 
     return () => clearTimeout(timer);
   }, [selectedGenre, selectedAuthor, searchTerm, minPrice, maxPrice, page, sortBy, direction, isBestSeller]);
 

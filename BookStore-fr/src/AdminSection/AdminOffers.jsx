@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import AdminNavBar from "./AdminNavbar";
+import AdminNavBar from "../AdminSection/AdminNavbar";
 import axios from "axios";
 import { FaCirclePlus, FaTrash, FaStar } from "react-icons/fa6";
 import { toast } from "react-toastify";

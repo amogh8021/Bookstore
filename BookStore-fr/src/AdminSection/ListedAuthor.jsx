@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import AdminNavBar from "../Components/AdminNavbar";
+import AdminNavBar from "./AdminNavbar";
 import axios from "axios";
 import { toast } from "react-toastify";
 

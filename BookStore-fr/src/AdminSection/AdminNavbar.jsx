@@ -12,7 +12,7 @@ import { IoBookSharp } from "react-icons/io5";
 import { FaTachometerAlt } from "react-icons/fa";
 
 const AdminNavBar = ({ searchValue, setSearchValue }) => {
-  const navigate = useNavigate(); // ✅ Correct position
+  const navigate = useNavigate(); 
 
   const [open, setOpen] = useState(false);
   const [user, setUser] = useState(false);
@@ -31,13 +31,13 @@ const AdminNavBar = ({ searchValue, setSearchValue }) => {
 
   return (
     <div className="relative bg-gray-50">
-      {/* Sidebar */}
+      
       <aside
         className={`fixed top-0 left-0 h-full w-64 bg-white shadow-xl z-50 transform transition-transform duration-300 ease-in-out ${open ? "translate-x-0" : "-translate-x-full"
           }`}
       >
         <div className="flex flex-col h-full">
-          {/* Header */}
+         
           <div className="flex items-center justify-between px-6 py-5 border-b">
             <h1 className="text-xl font-bold text-purple-700 flex items-center gap-2">
               <GiBookshelf /> Bookstore Admin
@@ -48,9 +48,9 @@ const AdminNavBar = ({ searchValue, setSearchValue }) => {
             />
           </div>
 
-          {/* Sidebar Links */}
+         
           <nav className="flex-1 overflow-y-auto px-6 py-6">
-            {/* CORE */}
+            
             <div
               className="mb-6 cursor-pointer"
               onClick={() => navigate("/admin")}
@@ -62,7 +62,7 @@ const AdminNavBar = ({ searchValue, setSearchValue }) => {
               </div>
             </div>
 
-            {/* BOOKS MANAGEMENT */}
+           
             <div className="mb-6">
               <p className="text-gray-400 text-sm font-semibold mb-2">
                 BOOKS MANAGEMENT
@@ -93,7 +93,7 @@ const AdminNavBar = ({ searchValue, setSearchValue }) => {
               </div>
             </div>
 
-            {/* USERS MANAGEMENT */}
+            
             <div className="mb-6">
               <p className="text-gray-400 text-sm font-semibold mb-2">
                 USERS & OFFERS
@@ -116,7 +116,7 @@ const AdminNavBar = ({ searchValue, setSearchValue }) => {
               </div>
             </div>
 
-            {/* ORDERS */}
+           
             <div>
               <p className="text-gray-400 text-sm font-semibold mb-2">
                 ORDER MANAGEMENT
@@ -139,7 +139,7 @@ const AdminNavBar = ({ searchValue, setSearchValue }) => {
         </div>
       </aside>
 
-      {/* Navbar */}
+     
       <header className="sticky top-0 z-40 bg-white shadow-sm flex justify-between items-center px-6 md:px-10 py-4">
         <div className="flex items-center gap-4">
           <GiHamburgerMenu
@@ -151,7 +151,7 @@ const AdminNavBar = ({ searchValue, setSearchValue }) => {
           </h1>
         </div>
 
-        {/* Desktop Search */}
+       
         <div className="relative hidden md:block flex-1 max-w-lg mx-6">
           <CiSearch className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 text-xl" />
           <input
@@ -163,7 +163,7 @@ const AdminNavBar = ({ searchValue, setSearchValue }) => {
           />
         </div>
 
-        {/* Actions */}
+       
         <div className="flex items-center gap-4">
           <div className="md:hidden" onClick={toggleMobileSearch}>
             <FaSearch className="text-xl text-gray-600 cursor-pointer" />
@@ -194,7 +194,7 @@ const AdminNavBar = ({ searchValue, setSearchValue }) => {
         </div>
       )}
 
-      {/* User Dropdown */}
+      
       {user && (
         <div className="absolute top-16 right-6 bg-white shadow-lg rounded-lg z-50 flex flex-col gap-2 items-start p-3 border border-gray-100">
           <h1

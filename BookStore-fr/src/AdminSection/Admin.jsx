@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
-import AdminNavBar from "../Components/AdminNavbar";
-import AdDashCard from "../Components/AdDashCard";
+import AdminNavBar from "./AdminNavbar";
+import AdDashCard from "./AdDashCard";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
 import { FaCirclePlus, FaMoneyBillWave, FaBoxOpen, FaUsers, FaBook } from "react-icons/fa6";
@@ -14,7 +14,7 @@ const Admin = () => {
   const navigate = useNavigate();
   const token = localStorage.getItem("token");
 
-  // ================= STATE =================
+
   const [stats, setStats] = useState({
     totalOrders: 0,
     totalRevenue: 0,
@@ -30,7 +30,6 @@ const Admin = () => {
   const [file, setFile] = useState(null);
   const [loading, setLoading] = useState(true);
 
-  // ================= MODAL =================
   const [modal, setModal] = useState(false);
   const [book, setBook] = useState({
     title: "",

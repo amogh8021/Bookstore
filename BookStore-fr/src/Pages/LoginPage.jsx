@@ -12,6 +12,7 @@ const LoginPage = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+  
 
     const cleanedData = {
       email: email.trim(),

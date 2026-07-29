@@ -1,40 +1,39 @@
 import React, { useEffect, useState } from "react";
 import axios from "axios";
-import AdminNavbar from "../Components/AdminNavbar";
+import AdminNavBar from "./AdminNavbar";
 
-const CompletedOrders = () => {
+const NewOrders = () => {
   const [orders, setOrders] = useState([]);
   const [page, setPage] = useState(0);
   const [totalPages, setTotalPages] = useState(0);
 
-  const fetchCompletedOrders = async (pageNumber = 0) => {
+  const fetchNewOrders = async (pageNumber = 0) => {
     try {
       const token = localStorage.getItem("token");
-
       const response = await axios.get(
-        `http://localhost:8080/orders/completed?page=${pageNumber}&size=5`,
+        `http://localhost:8080/orders/neworders?page=${pageNumber}&size=5`,
         {
           headers: { Authorization: `Bearer ${token}` },
         }
       );
 
-      setOrders(response.data.content);
+      setOrders(response.data.content); // now paginated content
       setTotalPages(response.data.totalPages);
       setPage(response.data.number);
     } catch (err) {
-      console.log("Error fetching completed orders:", err);
+      console.log("Error fetching new orders:", err);
     }
   };
 
   useEffect(() => {
-    fetchCompletedOrders(0);
+    fetchNewOrders(0);
   }, []);
 
   return (
-    <div className="min-h-screen bg-gray-100">
-      <AdminNavbar />
+    <div className="min-h-screen bg-gray-50">
+      <AdminNavBar />
       <div className="p-6">
-        <h1 className="text-3xl font-bold mb-6 text-gray-800">Completed Orders</h1>
+        <h1 className="text-3xl font-bold mb-6 text-gray-800">New Orders</h1>
 
         <div className="overflow-x-auto bg-white rounded-lg shadow">
           <table className="min-w-full border border-gray-300">
@@ -44,9 +43,9 @@ const CompletedOrders = () => {
                 <th className="p-3 border">User</th>
                 <th className="p-3 border">Date</th>
                 <th className="p-3 border">Items</th>
+                <th className="p-3 border">Status</th>
               </tr>
             </thead>
-
             <tbody>
               {orders.length > 0 ? (
                 orders.map((order) => (
@@ -54,29 +53,44 @@ const CompletedOrders = () => {
                     key={order.id}
                     className="text-center border hover:bg-gray-50 transition"
                   >
-                    <td className="p-3 border">{order.id}</td>
-                    <td className="p-3 border">{order.user?.email}</td>
-
-                    <td className="p-3 border">
-                      {new Date(order.orderDate).toLocaleString()}
+                    <td className="p-3 border font-semibold text-gray-800">
+                      {order.id}
                     </td>
-
-                    <td className="p-3 border">
-                      {order.item?.map((i, index) => (
-                        <div key={index}>
+                    <td className="p-3 border text-gray-600">
+                      {order.user?.email || "N/A"}
+                    </td>
+                    <td className="p-3 border text-gray-600">
+                      {order.orderDate
+                        ? new Date(order.orderDate).toLocaleString()
+                        : "N/A"}
+                    </td>
+                    <td className="p-3 border text-gray-600">
+                      {order.item?.map((i, idx) => (
+                        <div key={idx}>
                           {i.book?.title} × {i.quantity}
                         </div>
                       ))}
+                    </td>
+                    <td
+                      className={`p-3 border font-medium ${
+                        order.status === "COMPLETED"
+                          ? "text-green-600"
+                          : order.status === "PENDING"
+                          ? "text-yellow-600"
+                          : "text-gray-600"
+                      }`}
+                    >
+                      {order.status}
                     </td>
                   </tr>
                 ))
               ) : (
                 <tr>
                   <td
-                    colSpan="4"
+                    colSpan="5"
                     className="text-center p-6 text-gray-500 italic"
                   >
-                    No Completed Orders Found
+                    No New Orders Found
                   </td>
                 </tr>
               )}
@@ -87,7 +101,7 @@ const CompletedOrders = () => {
         {/* Pagination */}
         <div className="flex justify-center mt-6 space-x-4">
           <button
-            onClick={() => fetchCompletedOrders(page - 1)}
+            onClick={() => fetchNewOrders(page - 1)}
             disabled={page === 0}
             className="px-4 py-2 bg-gray-200 hover:bg-gray-300 rounded disabled:opacity-50"
           >
@@ -99,7 +113,7 @@ const CompletedOrders = () => {
           </span>
 
           <button
-            onClick={() => fetchCompletedOrders(page + 1)}
+            onClick={() => fetchNewOrders(page + 1)}
             disabled={page + 1 === totalPages}
             className="px-4 py-2 bg-gray-200 hover:bg-gray-300 rounded disabled:opacity-50"
           >
@@ -111,4 +125,4 @@ const CompletedOrders = () => {
   );
 };
 
-export default CompletedOrders;
+export default NewOrders;
