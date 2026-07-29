@@ -2,7 +2,7 @@
 
 ![Project Banner](https://via.placeholder.com/1200x400?text=The+Bookstore+Premium+E-Commerce)
 
-> A production-ready, full-stack online bookstore application featuring a high-performance Spring Boot backend and a stunning, responsive React frontend. Designed with a focus on user experience, security, and administrative control.
+> A full-stack online bookstore application featuring a high-performance Spring Boot backend and a stunning, responsive React frontend. Designed with a focus on user experience, security, and administrative control.
 
 <div align="center">
 
