@@ -3,14 +3,14 @@ services:
     image: mysql:8.0
     container_name: bookstore-mysql
     environment:
-      MYSQL_ROOT_PASSWORD: amogh
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?Set MYSQL_ROOT_PASSWORD in the root .env file}
       MYSQL_DATABASE: Bookstore
     ports:
       - "3307:3306"
     volumes:
       - db_data:/var/lib/mysql
     healthcheck:
-      test: ["CMD-SHELL", "mysqladmin ping -h localhost -u root -pamogh || exit 1"]
+      test: ["CMD-SHELL", "MYSQL_PWD=\"$$MYSQL_ROOT_PASSWORD\" mysqladmin status -h 127.0.0.1 -u root"]
       interval: 10s
       timeout: 5s
       retries: 10
